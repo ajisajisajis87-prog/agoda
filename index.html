@@ -1,0 +1,500 @@
+<!-- ========== HALAMAN MASUK ========== -->
+<section class="vb-l8g-login" id="recvb-l8g-login" data-section-name="Halaman masuk" aria-labelledby="l8g-h1">
+<style>
+.vb-l8g-login, .vb-l8g-login * { box-sizing: border-box; }
+.vb-l8g-login input,
+.vb-l8g-login textarea,
+.vb-l8g-login select { font: inherit; }
+.vb-l8g-login {
+  --blue: #1F6BD1;
+  --blue-dark: #175BB5;
+  --ink: #1A1A1A;
+  --soft: #5F6368;
+  --line: #C9CDD3;
+  --field: #FBFCFD;
+  --bg: #F0F2F5;
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--t-text-font);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Лоадер (анимация загрузки) ---- */
+.vb-l8g-login__loader {
+  position: fixed; inset: 0; z-index: 50;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  transition: opacity .55s cubic-bezier(.16,1,.3,1), visibility .55s;
+}
+.vb-l8g-login__loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.vb-l8g-login__loader-word {
+  font-family: var(--t-headline-font); font-size: 34px; font-weight: 700;
+  letter-spacing: -.03em; color: var(--ink); line-height: 1;
+}
+.vb-l8g-login__loader-text { font-size: 14px; color: var(--soft); letter-spacing: .02em; }
+
+/* ---- Топбар ---- */
+.vb-l8g-login__bar {
+  background: #FFFFFF; border-bottom: 1px solid #E4E7EB;
+  min-height: 56px; display: flex; align-items: center; justify-content: center;
+  padding: 12px 16px;
+}
+.vb-l8g-login__bar h1 {
+  margin: 0; font-family: var(--t-text-font); font-size: 17px; font-weight: 500;
+  letter-spacing: .01em; color: var(--ink);
+}
+
+/* ---- Карточка ---- */
+.vb-l8g-login__stage {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: clamp(24px, 4vw, 48px) 16px clamp(40px, 6vw, 72px);
+}
+.vb-l8g-login__card {
+  width: 100%; max-width: 520px;
+  background: #FFFFFF; border: 1px solid #ECEEF1; border-radius: 16px;
+  padding: clamp(26px, 4.5vw, 40px) clamp(20px, 5vw, 44px) clamp(24px, 4vw, 32px);
+  box-shadow: 0 8px 30px -14px rgba(16,24,40,.18), 0 2px 8px rgba(16,24,40,.05);
+  animation: vb-l8g-rise .7s cubic-bezier(.16,1,.3,1) .35s both;
+}
+@keyframes vb-l8g-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ---- Логотип ---- */
+.vb-l8g-login__logo { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.vb-l8g-login__word {
+  font-family: var(--t-headline-font); font-size: 30px; font-weight: 700;
+  letter-spacing: -.03em; line-height: 1; color: var(--ink);
+}
+.vb-l8g-login__dots { display: flex; gap: 6px; }
+.vb-l8g-login__dots i {
+  width: 9px; height: 9px; border-radius: 50%; display: block;
+}
+.vb-l8g-login__dots i:nth-child(1) { background: #E23B2E; }
+.vb-l8g-login__dots i:nth-child(2) { background: #F5A623; }
+.vb-l8g-login__dots i:nth-child(3) { background: #2FA84F; }
+.vb-l8g-login__dots i:nth-child(4) { background: #8B4FC0; }
+.vb-l8g-login__dots i:nth-child(5) { background: #2F80D8; }
+.vb-l8g-login__loader .vb-l8g-login__dots i { animation: vb-l8g-bounce 1s cubic-bezier(.36,.07,.19,.97) infinite; }
+.vb-l8g-login__loader .vb-l8g-login__dots i:nth-child(2) { animation-delay: .1s; }
+.vb-l8g-login__loader .vb-l8g-login__dots i:nth-child(3) { animation-delay: .2s; }
+.vb-l8g-login__loader .vb-l8g-login__dots i:nth-child(4) { animation-delay: .3s; }
+.vb-l8g-login__loader .vb-l8g-login__dots i:nth-child(5) { animation-delay: .4s; }
+@keyframes vb-l8g-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  35% { transform: translateY(-11px); opacity: .65; }
+}
+
+/* ---- Табы ---- */
+.vb-l8g-login__tabs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 26px; border-bottom: 1px solid #E2E5EA;
+}
+.vb-l8g-login__tab {
+  appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; padding: 14px 6px; cursor: pointer;
+  font-family: var(--t-text-font); font-size: 15px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--soft);
+  transition: color .25s cubic-bezier(.16,1,.3,1), border-color .25s cubic-bezier(.16,1,.3,1);
+}
+.vb-l8g-login__tab:hover { color: var(--ink); }
+.vb-l8g-login__tab[aria-selected="true"] {
+  color: var(--blue); border-bottom-color: var(--blue); font-weight: 600;
+}
+.vb-l8g-login__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; border-radius: 4px; }
+
+/* ---- Поля ---- */
+.vb-l8g-login__form { font-family: var(--t-text-font); }
+.vb-l8g-login__panel { padding-top: 22px; }
+.vb-l8g-login__panel[hidden] { display: none; }
+.vb-l8g-login__panel.is-active { animation: vb-l8g-panel .4s cubic-bezier(.16,1,.3,1) both; }
+@keyframes vb-l8g-panel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.vb-l8g-login__form .vb-input-group { margin-bottom: 18px; }
+.vb-l8g-login__form label {
+  display: block; font-size: 14.5px; font-weight: 500; color: var(--ink); margin-bottom: 8px;
+}
+.vb-l8g-login__form input:not([type="hidden"]):not(.t-input-phonemask),
+.vb-l8g-login__form textarea {
+  width: 100%; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 15px; min-height: 50px; font-size: 16px; color: var(--ink);
+  font-family: var(--t-text-font);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.vb-l8g-login__form input::placeholder,
+.vb-l8g-login__form textarea::placeholder { color: #8B9098; opacity: 1; }
+.vb-l8g-login__form input:not(.t-input-phonemask):focus {
+  outline: none; border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(31,107,209,.16); background: var(--field);
+}
+.vb-l8g-login__form input:not([type="hidden"]):not(.t-input-phonemask):focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px;
+}
+
+/* пароль + глаз */
+.vb-l8g-login__pass { position: relative; }
+.vb-l8g-login__pass input { padding-right: 52px !important; }
+.vb-l8g-login__eye {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; border-radius: 8px; cursor: pointer; color: var(--soft);
+  transition: color .2s, background .2s;
+}
+.vb-l8g-login__eye:hover { color: var(--ink); background: #F1F3F6; }
+.vb-l8g-login__eye:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.vb-l8g-login__eye svg { width: 21px; height: 21px; display: block; }
+.vb-l8g-login__eye .vb-l8g-login__eye-off { display: none; }
+.vb-l8g-login__eye.is-shown .vb-l8g-login__eye-on { display: none; }
+.vb-l8g-login__eye.is-shown .vb-l8g-login__eye-off { display: block; }
+
+/* поле телефона (Tilda-маска) */
+.vb-l8g-login__form .t-input-block { width: 100%; }
+.vb-l8g-login__form .t-input-phonemask__wrap,
+.vb-l8g-login__form input[type="tel"]:not(.t-input-phonemask) {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px;
+  min-height: 50px; padding: 0 12px 0 6px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.vb-l8g-login__form .t-input-phonemask__wrap:focus-within,
+.vb-l8g-login__form input[type="tel"]:not(.t-input-phonemask):focus {
+  border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,107,209,.16); outline: none;
+}
+.vb-l8g-login__form .t-input-phonemask__select {
+  border: 0 !important; background: transparent !important; border-radius: 6px;
+  font-size: 15.5px; color: var(--ink); padding: 8px 6px 8px 8px; cursor: pointer;
+  flex: 0 0 auto;
+}
+.vb-l8g-login__form .t-input-phonemask__select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.vb-l8g-login__form .t-input-phonemask__select-code { font-weight: 500; }
+.vb-l8g-login__form .t-input-phonemask {
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+  flex: 1; min-width: 0; height: 46px; padding: 0 4px !important;
+  font-size: 16px; color: var(--ink);
+}
+.vb-l8g-login__form .t-input-error { color: #C62828; font-size: 13.5px; margin-top: 7px; }
+.vb-l8g-login__form .js-errorbox-all { color: #C62828; font-size: 14px; margin-bottom: 14px; }
+
+/* ---- Кнопка входа ---- */
+.vb-l8g-login__submit {
+  width: 100%; min-height: 52px; margin-top: 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--blue); color: #FFFFFF; border: 0; border-radius: 8px;
+  font-family: var(--t-text-font); font-size: 16.5px; font-weight: 600; cursor: pointer;
+  transition: background .25s cubic-bezier(.16,1,.3,1), transform .2s, box-shadow .25s;
+  box-shadow: 0 6px 16px -8px rgba(31,107,209,.7);
+}
+.vb-l8g-login__submit:hover { background: var(--blue-dark); }
+.vb-l8g-login__submit:active { transform: translateY(1px); }
+.vb-l8g-login__submit:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.vb-l8g-login__submit.is-loading { pointer-events: none; background: var(--blue-dark); }
+.vb-l8g-login__spinner { display: none; width: 17px; height: 17px; flex: 0 0 auto; }
+.vb-l8g-login__submit.is-loading .vb-l8g-login__spinner {
+  display: block; border: 2.5px solid rgba(255,255,255,.35);
+  border-top-color: #FFFFFF; border-radius: 50%;
+  animation: vb-l8g-spin .7s linear infinite;
+}
+@keyframes vb-l8g-spin { to { transform: rotate(360deg); } }
+
+.vb-l8g-login__links {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-top: 16px; flex-wrap: wrap;
+}
+.vb-l8g-login__link {
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+  font-family: var(--t-text-font); font-size: 14.5px; color: var(--blue);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.vb-l8g-login__link:hover { color: var(--blue-dark); text-decoration: underline; }
+.vb-l8g-login__link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.vb-l8g-login__link svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
+/* ---- Разделитель ---- */
+.vb-l8g-login__divider {
+  display: flex; align-items: center; gap: 14px; margin: 26px 0 18px;
+  font-size: 14.5px; color: var(--soft);
+}
+.vb-l8g-login__divider::before,
+.vb-l8g-login__divider::after { content: ""; flex: 1; height: 1px; background: #E2E5EA; }
+
+/* ---- Соцкнопки ---- */
+.vb-l8g-login__social { display: grid; gap: 12px; }
+.vb-l8g-login__social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vb-l8g-login__soc {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 10px 16px;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px;
+  font-family: var(--t-text-font); font-size: 15.5px; font-weight: 500; color: var(--ink);
+  cursor: pointer;
+  transition: background .22s, border-color .22s, transform .22s cubic-bezier(.16,1,.3,1);
+}
+.vb-l8g-login__soc:hover { background: #F5F7FA; border-color: #9AA0A6; }
+.vb-l8g-login__soc:active { transform: translateY(1px); }
+.vb-l8g-login__soc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.vb-l8g-login__soc svg { width: 19px; height: 19px; flex: 0 0 auto; display: block; }
+
+/* ---- Условия ---- */
+.vb-l8g-login__terms {
+  margin: 20px 0 0; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--soft);
+}
+.vb-l8g-login__terms a { color: var(--blue); text-decoration: none; }
+.vb-l8g-login__terms a:hover { text-decoration: underline; }
+
+/* ---- Сообщение об успехе ---- */
+.vb-l8g-login__form .t-form__successbox {
+  background: #E9F7EE; border: 1px solid #BCE3C8; color: #1B5E2A;
+  border-radius: 8px; padding: 13px 15px; font-size: 14.5px; line-height: 1.5; margin-bottom: 16px;
+}
+
+/* ---- Адаптив ---- */
+@media (max-width: 640px) {
+  .vb-l8g-login__card { border-radius: 14px; }
+  .vb-l8g-login__tab { font-size: 14px; padding: 13px 4px; letter-spacing: .04em; }
+  .vb-l8g-login__word { font-size: 27px; }
+  .vb-l8g-login__links { justify-content: flex-start; gap: 20px; }
+}
+@media (max-width: 400px) {
+  .vb-l8g-login__social-row { grid-template-columns: 1fr; }
+  .vb-l8g-login__terms { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-l8g-login__card,
+  .vb-l8g-login__panel.is-active { animation: none !important; }
+  .vb-l8g-login__loader { transition: none; }
+  .vb-l8g-login__loader .vb-l8g-login__dots i { animation: none !important; }
+  .vb-l8g-login__submit.is-loading .vb-l8g-login__spinner { animation: none; border-top-color: rgba(255,255,255,.75); }
+  .vb-l8g-login * { transition-duration: .01ms !important; }
+}
+</style>
+
+<!-- анимация загрузки -->
+<div class="vb-l8g-login__loader" id="vb-l8g-loader" role="status" aria-live="polite">
+  <span class="vb-l8g-login__loader-word">agoda</span>
+  <span class="vb-l8g-login__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="vb-l8g-login__loader-text">Memuat…</span>
+</div>
+
+<div class="vb-l8g-login__bar">
+  <h1 id="l8g-h1">Login</h1>
+</div>
+
+<div class="vb-l8g-login__stage">
+  <div class="vb-l8g-login__card">
+    <div class="vb-l8g-login__logo">
+      <span class="vb-l8g-login__word">agoda</span>
+      <span class="vb-l8g-login__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <form id="vbl8gform" name="vbl8gform" class="vb-l8g-login__form t-form js-form-proccess"
+      action="#" method="POST" data-vibeblock-form="true"
+      data-formactiontype="2" data-inputbox=".vb-input-group" novalidate>
+      <div class="js-successbox t-form__successbox" style="display:none"></div>
+
+      <div class="vb-l8g-login__tabs" role="tablist" aria-label="Metode masuk">
+        <button type="button" class="vb-l8g-login__tab" role="tab" id="l8g-tab-email"
+          aria-selected="true" aria-controls="l8g-panel-email">Email</button>
+        <button type="button" class="vb-l8g-login__tab" role="tab" id="l8g-tab-phone"
+          aria-selected="false" aria-controls="l8g-panel-phone" tabindex="-1">Nomor HP</button>
+      </div>
+
+      <div class="vb-l8g-login__panel is-active" role="tabpanel" id="l8g-panel-email" aria-labelledby="l8g-tab-email">
+        <div class="vb-input-group">
+          <label for="l8g-email">Email</label>
+          <input type="email" id="l8g-email" name="Email" class="js-tilda-rule"
+            data-tilda-req="1" data-tilda-rule="email" autocomplete="email"
+            placeholder="nama@contoh.com">
+          <div class="t-input-error"></div>
+        </div>
+      </div>
+
+      <div class="vb-l8g-login__panel" role="tabpanel" id="l8g-panel-phone" aria-labelledby="l8g-tab-phone" hidden>
+        <div class="vb-input-group" data-input-lid="phone">
+          <label for="vb-l8g-login-phone">Nomor HP</label>
+          <div class="t-input-block">
+            <input type="tel" id="vb-l8g-login-phone" name="Phone" class="js-phonemask-input js-tilda-rule"
+              data-phonemask-id="vb-l8g-login" data-phonemask-lid="phone"
+              data-tilda-req="1" data-tilda-rule="phone" autocomplete="tel">
+          </div>
+          <div class="t-input-error"></div>
+        </div>
+      </div>
+
+      <div class="vb-input-group">
+        <label for="l8g-pass">Kata Sandi</label>
+        <div class="vb-l8g-login__pass">
+          <input type="password" id="l8g-pass" name="Password" class="js-tilda-rule"
+            data-tilda-req="1" data-tilda-rule-minlength="6" autocomplete="current-password"
+            placeholder="Kata Sandi">
+          <button type="button" class="vb-l8g-login__eye" data-pass-target="l8g-pass"
+            aria-pressed="false" aria-label="Tampilkan kata sandi">
+            <svg class="vb-l8g-login__eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.7"/>
+            </svg>
+            <svg class="vb-l8g-login__eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.7"/><line x1="4" y1="20" x2="20" y2="4"/>
+            </svg>
+          </button>
+        </div>
+        <div class="t-input-error"></div>
+      </div>
+
+      <div class="js-errorbox-all" style="display:none"><div class="js-rule-error-all"></div></div>
+
+      <button type="submit" class="t-submit vb-l8g-login__submit t-btnflex t-btnflex_md" aria-busy="false">
+        <span class="vb-l8g-login__spinner" aria-hidden="true"></span>
+        <span class="t-btnflex__text vb-l8g-login__submit-label">Masuk</span>
+      </button>
+
+      <div class="vb-l8g-login__links">
+        <button type="button" class="vb-l8g-login__link">Buat akun</button>
+        <button type="button" class="vb-l8g-login__link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>
+          Lupa Kata Sandi Anda?
+        </button>
+      </div>
+
+      <div class="vb-l8g-login__divider">atau masuk menggunakan</div>
+
+      <div class="vb-l8g-login__social">
+        <button type="button" class="vb-l8g-login__soc">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/>
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/>
+            <path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/>
+            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.9 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/>
+          </svg>
+          Google
+        </button>
+        <div class="vb-l8g-login__social-row">
+          <button type="button" class="vb-l8g-login__soc">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.88V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/>
+            </svg>
+            Facebook
+          </button>
+          <button type="button" class="vb-l8g-login__soc">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#000000" d="M16.36 12.78c.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.18 6.28c.6-.74 1.01-1.75.9-2.76-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.58-1.23z"/>
+            </svg>
+            Apple
+          </button>
+        </div>
+      </div>
+
+      <p class="vb-l8g-login__terms">
+        Dengan masuk ke akun, saya menyetujui
+        <a href="#">Ketentuan Penggunaan</a> dan <a href="#">Kebijakan Privasi</a> Agoda.
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('recvb-l8g-login');
+  if (!root) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- анимация загрузки страницы --- */
+  var loader = document.getElementById('vb-l8g-loader');
+  var t0 = Date.now();
+  var hidden = false;
+  function hideLoader() {
+    if (!loader || hidden) return;
+    hidden = true;
+    var wait = reduced ? 0 : Math.max(0, 750 - (Date.now() - t0));
+    window.setTimeout(function () {
+      loader.classList.add('is-done');
+      loader.setAttribute('aria-hidden', 'true');
+    }, wait);
+  }
+  if (document.readyState === 'complete') hideLoader();
+  else window.addEventListener('load', hideLoader);
+  window.setTimeout(hideLoader, 2600);
+
+  /* --- переключение вкладок --- */
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+  function activate(index) {
+    tabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (!panel) return;
+      if (on) {
+        panel.removeAttribute('hidden');
+        panel.classList.remove('is-active');
+        void panel.offsetWidth;
+        panel.classList.add('is-active');
+        panel.querySelectorAll('input').forEach(function (inp) { inp.disabled = false; });
+      } else {
+        panel.setAttribute('hidden', '');
+        panel.classList.remove('is-active');
+        panel.querySelectorAll('input').forEach(function (inp) { inp.disabled = true; });
+      }
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(i); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        activate(next);
+        tabs[next].focus();
+      }
+    });
+  });
+  activate(0);
+
+  /* --- показ/скрытие пароля --- */
+  Array.prototype.forEach.call(root.querySelectorAll('.vb-l8g-login__eye'), function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById(btn.getAttribute('data-pass-target'));
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.classList.toggle('is-shown', show);
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      input.focus();
+    });
+  });
+
+  /* --- отправка с анимацией загрузки --- */
+  var form = document.getElementById('vbl8gform');
+  if (!form) return;
+  var submit = form.querySelector('.vb-l8g-login__submit');
+  var label = form.querySelector('.vb-l8g-login__submit-label');
+  var success = form.querySelector('.js-successbox');
+  var busy = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+      if (typeof form.reportValidity === 'function') form.reportValidity();
+      return;
+    }
+    busy = true;
+    submit.classList.add('is-loading');
+    submit.setAttribute('aria-busy', 'true');
+    label.textContent = 'Memproses…';
+    if (success) success.style.display = 'none';
+    window.setTimeout(function () {
+      submit.classList.remove('is-loading');
+      submit.setAttribute('aria-busy', 'false');
+      label.textContent = 'Masuk';
+      busy = false;
+      if (success) {
+        success.textContent = 'Berhasil masuk! Kami sedang mengalihkan Anda…';
+        success.style.display = 'block';
+        success.focus && success.focus();
+      }
+    }, 1800);
+  });
+})();
+</script>
+</section>
